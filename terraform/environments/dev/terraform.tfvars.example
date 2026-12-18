@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars and fill in values from your own tenancy.
+tenancy_ocid   = "ocid1.tenancy.oc1..example"
+region         = "ap-mumbai-1"
+compartment_id = "ocid1.compartment.oc1..example"
+
+vcn_cidr          = "10.20.0.0/16"
+subnet_cidr       = "10.20.1.0/24"
+admin_source_cidr = "10.20.0.0/16"
+admin_port        = 22
+app_port          = 8080
