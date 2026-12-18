@@ -1,0 +1,78 @@
+{
+  "id": "ocid1.vcn.oc1.ap-mumbai-1.example",
+  "display_name": "prod-vcn",
+  "cidr_blocks": ["10.20.0.0/16"],
+  "security_lists": [
+    {
+      "id": "ocid1.securitylist.oc1..web",
+      "display_name": "web-sl",
+      "ingress_rules": [
+        { "protocol": "6", "source": "0.0.0.0/0", "port_min": 443, "port_max": 443 },
+        { "protocol": "6", "source": "0.0.0.0/0", "port_min": 80, "port_max": 80 },
+        { "protocol": "6", "source": "0.0.0.0/0", "port_min": 22, "port_max": 22 }
+      ],
+      "egress_rules": [
+        { "protocol": "all", "destination": "0.0.0.0/0" }
+      ]
+    },
+    {
+      "id": "ocid1.securitylist.oc1..db",
+      "display_name": "db-sl",
+      "ingress_rules": [
+        { "protocol": "6", "source": "10.20.0.0/16", "port_min": 1521, "port_max": 1521 },
+        { "protocol": "6", "source": "10.20.0.0/16", "port_min": 1521, "port_max": 1521 },
+        { "protocol": "all", "source": "0.0.0.0/0" }
+      ],
+      "egress_rules": []
+    },
+    {
+      "id": "ocid1.securitylist.oc1..legacy",
+      "display_name": "legacy-sl",
+      "ingress_rules": [],
+      "egress_rules": []
+    }
+  ],
+  "network_security_groups": [
+    {
+      "id": "ocid1.networksecuritygroup.oc1..app",
+      "display_name": "app-nsg",
+      "ingress_rules": [
+        { "protocol": "6", "source": "0.0.0.0/0", "port_min": 8080, "port_max": 8080, "stateless": true },
+        { "protocol": "6", "source": "192.168.10.0/24", "port_min": 3389, "port_max": 3389 }
+      ],
+      "egress_rules": []
+    },
+    {
+      "id": "ocid1.networksecuritygroup.oc1..unused",
+      "display_name": "unused-nsg",
+      "ingress_rules": [],
+      "egress_rules": []
+    }
+  ],
+  "subnets": [
+    {
+      "id": "ocid1.subnet.oc1..public",
+      "display_name": "public-web",
+      "cidr_block": "10.20.1.0/24",
+      "security_list_ids": ["ocid1.securitylist.oc1..web"],
+      "nsg_ids": [],
+      "prohibit_public_ip": false
+    },
+    {
+      "id": "ocid1.subnet.oc1..db",
+      "display_name": "private-db",
+      "cidr_block": "10.20.2.0/24",
+      "security_list_ids": ["ocid1.securitylist.oc1..db", "ocid1.securitylist.oc1..missing"],
+      "nsg_ids": ["ocid1.networksecuritygroup.oc1..app"],
+      "prohibit_public_ip": true
+    },
+    {
+      "id": "ocid1.subnet.oc1..bare",
+      "display_name": "bare-subnet",
+      "cidr_block": "10.20.3.0/24",
+      "security_list_ids": [],
+      "nsg_ids": [],
+      "prohibit_public_ip": true
+    }
+  ]
+}
